@@ -2,597 +2,739 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>Memory Match Pro | Flip & Match</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>⚡ BRAIN ARCADE | 8 Energetic Games</title>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      user-select: none;
+      font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
     }
 
     body {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(145deg, #0f172a 0%, #020617 100%);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
-      padding: 20px;
+      padding: 1.5rem;
+      color: #f1f5f9;
     }
 
-    /* Main game container */
-    .game-container {
+    /* glassmorphism container */
+    .app-container {
+      max-width: 1400px;
+      margin: 0 auto;
       background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(14px);
-      border-radius: 3rem;
-      padding: 1.8rem 2rem 2rem;
-      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(250, 204, 21, 0.25);
-      width: 100%;
-      max-width: 800px;
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 1.8rem 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.08);
       transition: all 0.2s;
     }
 
-    /* Stats row */
-    .stats {
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 3px solid #f97316;
+      padding-bottom: 0.8rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo p {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .nav-btn {
+      background: #1e293b;
+      border: none;
+      padding: 0.6rem 1.3rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: #f97316;
+      color: #0f172a;
+      transform: translateY(-2px);
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active-section {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* home game cards */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.6rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .game-card {
+      background: #1e293be6;
+      border-radius: 1.8rem;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s;
+      border: 1px solid #f9731640;
+      backdrop-filter: blur(4px);
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      background: #2d3a4e;
+      border-color: #f97316;
+      box-shadow: 0 10px 20px -5px #f9731640;
+    }
+
+    .game-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .game-card h3 {
+      font-size: 1.25rem;
+      margin: 0.3rem 0;
+    }
+
+    /* game container styles */
+    .game-container {
+      background: #0f172ad9;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .game-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-bottom: 2rem;
-      background: #0a0f1ccc;
-      padding: 0.7rem 1.5rem;
-      border-radius: 3rem;
+      margin-bottom: 1.5rem;
     }
 
-    .stat-card {
-      background: #0b1120;
+    .score-board {
+      background: #020617;
       padding: 0.4rem 1.2rem;
-      border-radius: 2rem;
+      border-radius: 60px;
       display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      box-shadow: inset 0 1px 3px #00000055, 0 5px 10px rgba(0, 0, 0, 0.2);
+      gap: 1.8rem;
     }
 
-    .stat-label {
+    .score-board span {
+      font-weight: bold;
+      color: #facc15;
+    }
+
+    button.back-btn, .reset-btn {
+      background: #2d3a4e;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
       font-weight: 600;
-      color: #bae6fd;
-      letter-spacing: 0.5px;
-      font-size: 0.9rem;
-    }
-
-    .stat-value {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: #facc15;
-      text-shadow: 0 2px 3px black;
-      line-height: 1;
-    }
-
-    .restart-btn {
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      border: none;
-      padding: 0.6rem 1.4rem;
-      border-radius: 2.5rem;
-      font-weight: bold;
-      font-size: 1rem;
-      font-family: inherit;
       color: white;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
       cursor: pointer;
-      transition: transform 0.1s, box-shadow 0.1s;
-      box-shadow: 0 6px 0 #9b2f0a;
-      transform: translateY(-2px);
+      transition: 0.1s;
     }
 
-    .restart-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #9b2f0a;
-    }
-
-    /* 4x4 grid */
-    .memory-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1rem;
-      justify-items: center;
-      align-items: center;
-      margin-bottom: 1.2rem;
-    }
-
-    /* 3D flip card */
-    .card {
-      background: transparent;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      perspective: 1000px;
-      cursor: pointer;
-    }
-
-    .card-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-      transform-style: preserve-3d;
-      border-radius: 1.2rem;
-      box-shadow: 0 15px 20px -10px rgba(0, 0, 0, 0.5);
-    }
-
-    .card.flipped .card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .card-front, .card-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      backface-visibility: hidden;
-      border-radius: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.8rem;
-    }
-
-    .card-front {
-      background: radial-gradient(circle at 40% 35%, #2c4b70, #16253b);
-      border: 2px solid #ffd966cc;
-      transform: rotateY(0deg);
-      color: #ffdf8c;
-      font-weight: bold;
-    }
-
-    .card-front::after {
-      content: "?";
-      font-size: 3rem;
-      opacity: 0.9;
-    }
-
-    .card-back {
-      background: linear-gradient(145deg, #fff8e7, #fffbee);
-      transform: rotateY(180deg);
-      border: 2px solid #facc15;
-      color: #1f2937;
-      box-shadow: inset 0 0 0 2px white, 0 0 0 2px #facc15;
-    }
-
-    /* Matched card glow effect + keep flipped */
-    .card.matched {
-      cursor: default;
-      filter: drop-shadow(0 0 12px #4ade80);
-    }
-
-    .card.matched .card-inner {
-      transform: rotateY(180deg);
-    }
-
-    .card.matched .card-back {
-      background: #bef264dd;
-      border-color: #22c55e;
-      color: #14532d;
-    }
-
-    /* Disable clicks while waiting or matched */
-    .card.disabled, .card.matched {
-      pointer-events: none;
-    }
-
-    /* Hover effect (non-flipped, non-matched) */
-    .card:not(.flipped):not(.matched):hover .card-inner {
-      transform: scale(1.02);
-      box-shadow: 0 20px 28px -12px black;
-    }
-
-    .status-tip {
-      text-align: center;
-      margin-top: 1rem;
-      font-weight: 500;
-      color: #cbd5e6;
-      font-size: 0.9rem;
-    }
-
-    /* Modal (Game Over) */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(8px);
-      justify-content: center;
-      align-items: center;
-      z-index: 1000;
-    }
-
-    .modal-content {
-      background: linear-gradient(145deg, #1e2f3f, #0f1a24);
-      padding: 2rem 1.8rem 1.8rem;
-      border-radius: 2.5rem;
-      text-align: center;
-      max-width: 340px;
-      width: 85%;
-      border: 1px solid #facc15;
-      animation: fadeScale 0.25s ease;
-    }
-
-    @keyframes fadeScale {
-      from { opacity: 0; transform: scale(0.9);}
-      to { opacity: 1; transform: scale(1);}
-    }
-
-    .modal-content h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      color: #facc15;
-    }
-
-    .modal-stats {
-      font-size: 1.2rem;
-      margin: 1rem 0;
-      color: #f1f5f9;
-    }
-
-    .modal-stats span {
-      font-weight: 800;
-      color: #facc15;
-    }
-
-    .modal button {
+    button.back-btn:hover, .reset-btn:hover {
       background: #f97316;
-      border: none;
-      padding: 0.7rem 1.6rem;
-      border-radius: 2rem;
-      font-weight: bold;
-      font-size: 1rem;
-      color: white;
-      margin-top: 0.6rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .modal button:active {
       transform: scale(0.96);
     }
 
-    /* Responsive */
-    @media (max-width: 580px) {
-      .game-container {
-        padding: 1rem;
-      }
-      .memory-grid {
-        gap: 0.65rem;
-      }
-      .card-back, .card-front {
-        font-size: 2rem;
-      }
-      .card-front::after {
-        font-size: 2rem;
-      }
-      .stat-value {
-        font-size: 1.3rem;
-      }
-      .stat-label {
-        font-size: 0.75rem;
-      }
+    canvas, .game-board-area {
+      display: flex;
+      justify-content: center;
+      margin: 1rem auto;
+      border-radius: 1.5rem;
+      background: #0a0f1c;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
 
-    @media (max-width: 450px) {
-      .card-back, .card-front {
-        font-size: 1.7rem;
-      }
-      .stat-card {
-        padding: 0.2rem 0.8rem;
-      }
+    /* simon colors */
+    .color-panel {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .color-btn {
+      width: 110px;
+      height: 110px;
+      border-radius: 1.2rem;
+      cursor: pointer;
+      transition: 0.07s linear;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.3);
+    }
+    .color-btn:active { transform: scale(0.95); }
+
+    /* whack-a-mole grid */
+    .mole-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .mole-cell {
+      background: #2d3a4e;
+      aspect-ratio: 1;
+      border-radius: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      cursor: pointer;
+      transition: 0.05s linear;
+    }
+    .mole-cell.active {
+      background: #facc15;
+      transform: scale(0.96);
+    }
+
+    /* brick breaker canvas */
+    #brickCanvas {
+      background: #0a0f1c;
+    }
+
+    .wordle-grid, .hangman-area {
+      text-align: center;
+    }
+    @media (max-width: 700px) {
+      .app-container { padding: 1rem; }
+      .color-btn { width: 70px; height: 70px; }
     }
   </style>
 </head>
 <body>
-<div class="game-container">
-  <div class="stats">
-    <div class="stat-card">
-      <span class="stat-label">🎯 ATTEMPTS</span>
-      <span class="stat-value" id="attemptValue">0</span>
+<div class="app-container">
+  <div class="header">
+    <div class="logo">
+      <h1>⚡ BRAIN ARCADE</h1>
+      <p>8 energetic challenges · train your mind</p>
     </div>
-    <div class="stat-card">
-      <span class="stat-label">⏱️ TIME</span>
-      <span class="stat-value" id="timerValue">00:00</span>
+    <div class="nav-buttons">
+      <button class="nav-btn" data-nav="home">🏠 Home</button>
+      <button class="nav-btn" data-nav="leaderboard">🏆 Leaderboard</button>
     </div>
-    <button class="restart-btn" id="restartGameBtn">
-      <span>⟳</span> RESTART
-    </button>
   </div>
 
-  <div class="memory-grid" id="memoryGrid"></div>
-  <div class="status-tip" id="gameMessage">✨ Click any card to start — match all 8 pairs!</div>
-</div>
-
-<!-- Game Over Modal -->
-<div id="gameOverModal" class="modal">
-  <div class="modal-content">
-    <h2>🏆 GAME OVER 🏆</h2>
-    <div class="modal-stats">
-      📊 Attempts: <span id="finalScore">0</span><br>
-      ⏱️ Time: <span id="finalTime">00:00</span>
-    </div>
-    <button id="modalRestartBtn">Play Again</button>
+  <!-- HOME SECTION -->
+  <div id="homeSection" class="section active-section">
+    <div class="games-grid" id="gameMenuGrid"></div>
+    <p style="text-align:center; margin-top:1.5rem;">🔥 Click any game — high scores saved locally! 🔥</p>
   </div>
+
+  <!-- LEADERBOARD SECTION -->
+  <div id="leaderboardSection" class="section">
+    <h2 style="margin-bottom: 1rem;">📊 ALL-TIME BEST SCORES</h2>
+    <div id="leaderboardContainer"></div>
+    <button class="back-btn" style="margin-top:1.5rem;" id="resetAllScoresBtn">🗑️ Reset All Leaderboards</button>
+  </div>
+
+  <!-- DYNAMIC GAME VIEWS -->
+  <div id="gameViewsWrapper"></div>
 </div>
 
 <script>
-  // ---------- GAME CONFIGURATION ----------
-  // 8 unique emojis, each appears twice -> 16 cards
-  const EMOJI_SET = [
-    "🐶", "🐱", "🐭", "🐹",
-    "🐰", "🦊", "🐻", "🐼"
+  // ======================= GAME LIST META =======================
+  const GAMES = [
+    { id: "memoryMatch", name: "Memory Match", icon: "🎴", desc: "Match cards · beat the clock", lowerBetter: true },
+    { id: "snakeGame", name: "Snake", icon: "🐍", desc: "Retro snake · high score", lowerBetter: false },
+    { id: "simonSays", name: "Simon Says", icon: "🎨", desc: "Repeat color sequence", lowerBetter: false },
+    { id: "mathPuzzle", name: "Math Puzzle", icon: "🧮", desc: "Quick calculations · streak", lowerBetter: false },
+    { id: "wordleClone", name: "Wordle", icon: "📖", desc: "Guess 5‑letter word", lowerBetter: true },
+    { id: "hangman", name: "Hangman", icon: "🪢", desc: "Guess the word · points", lowerBetter: false },
+    { id: "whackMole", name: "Whack‑a‑Mole", icon: "🐭", desc: "Reaction · most hits", lowerBetter: false },
+    { id: "brickBreaker", name: "Brick Breaker", icon: "🧱", desc: "Arcade paddle · high score", lowerBetter: false }
   ];
 
-  let gameBoard = [];          // stores shuffled emojis (length 16)
-  let cardElements = [];       // DOM card elements
-  let openedCards = [];        // currently flipped cards (max 2)
-  let lockBoard = false;       // disable clicks during delay/match
-  let matchedPairs = 0;
-  let attempts = 0;
-  let timerSeconds = 0;
-  let timerInterval = null;
-  let gameActive = true;       // game active (not finished)
-  let timerStarted = false;    // start timer on first flip
+  // ---------- localStorage helpers ----------
+  function getHighScore(gameId) {
+    let val = localStorage.getItem(`hs_${gameId}`);
+    if (val === null) return null;
+    return parseFloat(val);
+  }
 
-  // DOM elements
-  const gridContainer = document.getElementById("memoryGrid");
-  const attemptSpan = document.getElementById("attemptValue");
-  const timerSpan = document.getElementById("timerValue");
-  const restartBtn = document.getElementById("restartGameBtn");
-  const modal = document.getElementById("gameOverModal");
-  const finalScoreSpan = document.getElementById("finalScore");
-  const finalTimeSpan = document.getElementById("finalTime");
-  const modalRestart = document.getElementById("modalRestartBtn");
-  const gameMsg = document.getElementById("gameMessage");
-
-  // Helper: shuffle array using Fisher-Yates (randomize positions)
-  function shuffleArray(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+  function setHighScore(gameId, score, isLowerBetter) {
+    let existing = getHighScore(gameId);
+    if (isLowerBetter) {
+      if (existing === null || score < existing) localStorage.setItem(`hs_${gameId}`, score);
+    } else {
+      if (existing === null || score > existing) localStorage.setItem(`hs_${gameId}`, score);
     }
-    return arr;
+    updateLeaderboardUI();
   }
 
-  // Build shuffled deck (each emoji appears twice)
-  function generateShuffledDeck() {
-    let deck = [...EMOJI_SET, ...EMOJI_SET];  // 16 cards
-    return shuffleArray(deck);
-  }
-
-  // Timer functions
-  function stopTimer() {
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
-  }
-
-  function startTimer() {
-    if (timerInterval) return;
-    timerInterval = setInterval(() => {
-      if (!gameActive && matchedPairs === 8) return;
-      timerSeconds++;
-      updateTimerDisplay();
-    }, 1000);
-  }
-
-  function resetTimer() {
-    stopTimer();
-    timerSeconds = 0;
-    updateTimerDisplay();
-    timerStarted = false;
-  }
-
-  function updateTimerDisplay() {
-    const mins = Math.floor(timerSeconds / 60);
-    const secs = timerSeconds % 60;
-    timerSpan.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }
-
-  function updateAttemptsUI() {
-    attemptSpan.innerText = attempts;
-  }
-
-  // Increase attempts when two cards are compared
-  function addAttempt() {
-    attempts++;
-    updateAttemptsUI();
-  }
-
-  // Check win condition
-  function checkGameComplete() {
-    if (matchedPairs === 8) {
-      gameActive = false;
-      stopTimer();
-      // Show Game Over Popup with final stats
-      finalScoreSpan.innerText = attempts;
-      const mins = Math.floor(timerSeconds / 60);
-      const secs = timerSeconds % 60;
-      const timeFormatted = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-      finalTimeSpan.innerText = timeFormatted;
-      modal.style.display = "flex";
-      gameMsg.innerHTML = "🎉 VICTORY! Perfect memory! 🎉";
-    }
-  }
-
-  // Reset board state after match/mismatch (clear opened cards)
-  function resetOpenedCards() {
-    openedCards = [];
-    lockBoard = false;
-  }
-
-  // When two cards match
-  function applyMatch(cardA, cardB) {
-    cardA.classList.add("matched");
-    cardB.classList.add("matched");
-    matchedPairs++;
-    checkGameComplete();
-    resetOpenedCards();
-  }
-
-  // When they don't match: flip back after delay
-  function applyMismatch(cardA, cardB) {
-    lockBoard = true;
-    setTimeout(() => {
-      // Ensure cards are still not matched (they aren't) and remove flipped class
-      if (cardA && !cardA.classList.contains("matched")) {
-        cardA.classList.remove("flipped");
+  function updateLeaderboardUI() {
+    const container = document.getElementById("leaderboardContainer");
+    if (!container) return;
+    let html = `<table style="width:100%; border-collapse:collapse; background:#0f172a; border-radius:1rem; overflow:hidden;"><thead><tr style="border-bottom:3px solid #f97316;"><th>Game</th><th>🏆 Best Score</th><th>Info</th></tr></thead><tbody>`;
+    for (let g of GAMES) {
+      let scoreVal = getHighScore(g.id);
+      let display = "—";
+      if (scoreVal !== null) {
+        if (g.id === "memoryMatch") display = `${scoreVal} sec`;
+        else if (g.id === "snakeGame") display = `${scoreVal} length`;
+        else if (g.id === "simonSays") display = `${scoreVal} rounds`;
+        else if (g.id === "mathPuzzle") display = `${scoreVal} streak`;
+        else if (g.id === "wordleClone") display = `${scoreVal} guesses`;
+        else if (g.id === "hangman") display = `${scoreVal} pts`;
+        else if (g.id === "whackMole") display = `${scoreVal} hits`;
+        else if (g.id === "brickBreaker") display = `${scoreVal} points`;
       }
-      if (cardB && !cardB.classList.contains("matched")) {
-        cardB.classList.remove("flipped");
-      }
-      resetOpenedCards();
-    }, 800);
+      html += `<tr style="border-bottom:1px solid #334155;"><td>${g.icon} ${g.name}</td><td style="color:#facc15;">${display}</td><td>${g.desc}</td></tr>`;
+    }
+    html += `</tbody></table><p class="score-note" style="margin-top:0.8rem;">✨ Less is better for Memory & Wordle. Higher wins for others.</p>`;
+    container.innerHTML = html;
   }
 
-  // Core card click handler
-  function handleCardClick(clickedIndex) {
-    const card = cardElements[clickedIndex];
-    // Prevent clicks if game finished, board locked, card already matched, or card already flipped and waiting
-    if (!gameActive) return;
-    if (lockBoard) return;
-    if (card.classList.contains("matched")) return;
-    if (card.classList.contains("flipped") && openedCards.includes(card)) return;
-    if (openedCards.length >= 2) return;
+  function resetAllScores() {
+    GAMES.forEach(g => localStorage.removeItem(`hs_${g.id}`));
+    updateLeaderboardUI();
+    if (window.activeGameRefresh) window.activeGameRefresh();
+  }
 
-    // Start timer on first valid click (game start)
-    if (!timerStarted && gameActive) {
-      timerStarted = true;
-      startTimer();
-    }
+  // ======================= SPA & GAME LOADER =======================
+  let currentCleanup = null;
+  let gameInstances = {};
 
-    // Flip current card
-    if (!card.classList.contains("flipped")) {
-      card.classList.add("flipped");
-    }
-
-    // Add to opened cards array
-    openedCards.push(card);
-
-    // If we have two cards opened, compare them
-    if (openedCards.length === 2) {
-      const card1 = openedCards[0];
-      const card2 = openedCards[1];
-      const idx1 = parseInt(card1.getAttribute("data-idx"));
-      const idx2 = parseInt(card2.getAttribute("data-idx"));
-      const val1 = gameBoard[idx1];
-      const val2 = gameBoard[idx2];
-
-      // Increase attempts (each time 2 cards are flipped and checked)
-      addAttempt();
-
-      if (val1 === val2) {
-        // Match found
-        applyMatch(card1, card2);
-      } else {
-        // Mismatch: flip back after delay
-        applyMismatch(card1, card2);
+  function showHome() { showSection('homeSection'); if(currentCleanup) currentCleanup(); hideAllGameViews(); }
+  function showLeaderboard() { showSection('leaderboardSection'); if(currentCleanup) currentCleanup(); hideAllGameViews(); updateLeaderboardUI(); }
+  function hideAllGameViews() { for(let id in gameInstances) { let el = document.getElementById(`game_${id}`); if(el) el.style.display = 'none'; } }
+  function showGame(gameId) {
+    if(currentCleanup) currentCleanup();
+    hideAllGameViews();
+    let target = document.getElementById(`game_${gameId}`);
+    if(target) {
+      target.style.display = 'block';
+      showSection('gamePlaySection');
+      if(gameInstances[gameId] && gameInstances[gameId].init) {
+        currentCleanup = gameInstances[gameId].init();
       }
     }
-    // If openedCards length < 2, wait for next click
+  }
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active-section'));
+    document.getElementById(sectionId).classList.add('active-section');
+    if(sectionId !== 'gamePlaySection') hideAllGameViews();
   }
 
-  // Render the entire grid based on current gameBoard
-  function renderGrid() {
-    gridContainer.innerHTML = "";
-    cardElements = [];
-    // Create cards
-    for (let i = 0; i < gameBoard.length; i++) {
-      const emoji = gameBoard[i];
-      const cardDiv = document.createElement("div");
-      cardDiv.className = "card";
-      cardDiv.setAttribute("data-idx", i);
+  function updateBestUI(gameId, bestSpanId) {
+    let best = getHighScore(gameId);
+    let el = document.getElementById(bestSpanId);
+    if(el) el.innerText = (best !== null) ? best : '—';
+  }
 
-      const inner = document.createElement("div");
-      inner.className = "card-inner";
-      const front = document.createElement("div");
-      front.className = "card-front";
-      const back = document.createElement("div");
-      back.className = "card-back";
-      back.textContent = emoji;   // emoji appears on back (flip side)
+  // ======================= 1) MEMORY MATCH (with timer) =======================
+  function initMemoryMatch() {
+    const icons = ['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼','🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼'];
+    let cards = [...icons];
+    for(let i=cards.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [cards[i],cards[j]]=[cards[j],cards[i]]; }
+    let opened=[], matched=new Array(16).fill(false), moves=0, lock=false, startTime=Date.now(), timerInterval;
+    const container = document.getElementById('gameUI_memoryMatch');
+    const currSpan = document.getElementById('curr_memoryMatch');
+    const bestSpanId = 'best_memoryMatch';
+    let timeElapsed = 0;
 
-      inner.appendChild(front);
-      inner.appendChild(back);
-      cardDiv.appendChild(inner);
-
-      cardDiv.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const idx = parseInt(cardDiv.getAttribute("data-idx"), 10);
-        handleCardClick(idx);
+    function updateTimer() { timeElapsed = Math.floor((Date.now()-startTime)/1000); currSpan.innerText = `${timeElapsed}s`; }
+    function render() {
+      let grid = `<div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; max-width:500px; margin:auto;">`;
+      for(let i=0;i<cards.length;i++) {
+        let isOpen = matched[i] || opened.includes(i);
+        grid += `<div data-idx="${i}" class="mem-card" style="background:${isOpen ? '#f97316' : '#2d3a4e'}; border-radius:1rem; text-align:center; padding:18px; font-size:2rem; cursor:pointer;">${isOpen ? cards[i] : '?'}</div>`;
+      }
+      grid += `</div>`;
+      container.innerHTML = grid;
+      document.querySelectorAll('.mem-card').forEach(el => {
+        el.addEventListener('click', () => {
+          if(lock) return;
+          let idx = parseInt(el.dataset.idx);
+          if(matched[idx] || opened.includes(idx)) return;
+          opened.push(idx);
+          if(opened.length === 2) {
+            lock = true;
+            moves++;
+            let a=opened[0], b=opened[1];
+            if(cards[a] === cards[b]) {
+              matched[a]=true; matched[b]=true;
+              opened = [];
+              lock = false;
+              render();
+              if(matched.every(v=>v===true)) {
+                clearInterval(timerInterval);
+                let finalTime = Math.floor((Date.now()-startTime)/1000);
+                setHighScore('memoryMatch', finalTime, true);
+                updateBestUI('memoryMatch', bestSpanId);
+                alert(`🎉 Completed in ${finalTime} sec! Best saved.`);
+              }
+            } else {
+              setTimeout(() => { opened = []; lock = false; render(); }, 700);
+            }
+          }
+          render();
+        });
       });
-
-      gridContainer.appendChild(cardDiv);
-      cardElements.push(cardDiv);
     }
+    function resetGame() {
+      clearInterval(timerInterval);
+      for(let i=cards.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); [cards[i],cards[j]]=[cards[j],cards[i]]; }
+      opened = []; matched.fill(false); moves=0; lock=false; startTime=Date.now();
+      updateBestUI('memoryMatch', bestSpanId);
+      render();
+      timerInterval = setInterval(() => { if(!matched.every(v=>v===true)) updateTimer(); else clearInterval(timerInterval); }, 200);
+    }
+    updateBestUI('memoryMatch', bestSpanId);
+    render();
+    timerInterval = setInterval(() => { if(!matched.every(v=>v===true)) updateTimer(); }, 200);
+    document.querySelector(`[data-reset="memoryMatch"]`).onclick = resetGame;
+    return () => { clearInterval(timerInterval); container.innerHTML = ''; };
   }
 
-  // Full game reset: shuffle cards, reset all state variables, re-render, close modal
-  function fullResetAndShuffle() {
-    // Stop ongoing timer
-    stopTimer();
-    // Reset game state
-    gameActive = true;
-    lockBoard = false;
-    matchedPairs = 0;
-    attempts = 0;
-    timerSeconds = 0;
-    timerStarted = false;
-    openedCards = [];
-    updateAttemptsUI();
-    updateTimerDisplay();
+  // 2) SNAKE GAME (increasing speed)
+  function initSnakeGame() {
+    const canvas = document.createElement('canvas'); canvas.width=400; canvas.height=400;
+    const ctx = canvas.getContext('2d');
+    let snake = [{x:10,y:10}], dir='RIGHT', food={x:15,y:10}, score=0, gameActive=true, interval, speed=130;
+    const ui = document.getElementById('gameUI_snakeGame'); ui.innerHTML=''; ui.appendChild(canvas);
+    const currSpan = document.getElementById('curr_snakeGame'), bestSpanId='best_snakeGame';
+    function updateScore() { currSpan.innerText=score; updateBestUI('snakeGame', bestSpanId); }
+    function randomFood() { food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}; if(snake.some(s=>s.x===food.x && s.y===food.y)) randomFood(); }
+    function draw() {
+      ctx.fillStyle='#0a0f1c'; ctx.fillRect(0,0,400,400);
+      ctx.fillStyle='#facc15'; snake.forEach(s=>ctx.fillRect(s.x*20,s.y*20,18,18));
+      ctx.fillStyle='#f97316'; ctx.fillRect(food.x*20,food.y*20,18,18);
+    }
+    function move() {
+      if(!gameActive) return;
+      let head = {...snake[0]};
+      if(dir==='RIGHT') head.x++; if(dir==='LEFT') head.x--; if(dir==='UP') head.y--; if(dir==='DOWN') head.y++;
+      if(head.x<0||head.y<0||head.x>=20||head.y>=20||snake.some(s=>s.x===head.x && s.y===head.y)) {
+        gameActive=false; clearInterval(interval);
+        setHighScore('snakeGame', score, false);
+        updateScore(); alert(`Game Over! Length: ${score}`);
+        return;
+      }
+      snake.unshift(head);
+      if(head.x===food.x && head.y===food.y) { score++; updateScore(); randomFood(); if(interval) { clearInterval(interval); speed = Math.max(60, speed-5); interval = setInterval(move, speed); } }
+      else snake.pop();
+      draw();
+    }
+    function resetSnake() {
+      clearInterval(interval);
+      snake = [{x:10,y:10}]; dir='RIGHT'; score=0; gameActive=true; speed=130; randomFood(); updateScore(); draw();
+      interval = setInterval(move, speed);
+    }
+    window.addEventListener('keydown', (e) => {
+      if(!gameActive) return;
+      if(e.key==='ArrowUp' && dir!=='DOWN') dir='UP';
+      if(e.key==='ArrowDown' && dir!=='UP') dir='DOWN';
+      if(e.key==='ArrowLeft' && dir!=='RIGHT') dir='LEFT';
+      if(e.key==='ArrowRight' && dir!=='LEFT') dir='RIGHT';
+    });
+    resetSnake();
+    document.querySelector(`[data-reset="snakeGame"]`).onclick = resetSnake;
+    return () => { clearInterval(interval); ui.innerHTML=''; window.removeEventListener('keydown',()=>{}); };
+  }
 
-    // Generate new shuffled deck (ensures positions are randomized each restart)
-    gameBoard = generateShuffledDeck();   // fresh random order
-    // Re-render grid
+  // 3) SIMON SAYS
+  function initSimonSays() {
+    const container = document.getElementById('gameUI_simonSays');
+    const colors = ['#e34234','#3c9e6d','#f4c542','#4285f4'];
+    const colorIds = ['simonRed','simonGreen','simonYellow','simonBlue'];
+    let sequence=[], playerTurn=false, score=0;
+    const currSpan = document.getElementById('curr_simonSays'), bestSpanId='best_simonSays';
+    function updateUI() { currSpan.innerText=score; updateBestUI('simonSays', bestSpanId); }
+    function flash(id) { let el=document.getElementById(id); let orig=el.style.backgroundColor; el.style.backgroundColor='white'; setTimeout(()=>el.style.backgroundColor=orig,250); }
+    function playSequence() {
+      playerTurn=false;
+      let i=0;
+      let interval=setInterval(()=>{
+        if(i>=sequence.length){ clearInterval(interval); playerTurn=true; return; }
+        flash(colorIds[sequence[i]]);
+        i++;
+      },550);
+    }
+    function addStep() { let rand=Math.floor(Math.random()*4); sequence.push(rand); playSequence(); }
+    function handleClick(idx) {
+      if(!playerTurn) return;
+      if(idx === sequence[0]) {
+        sequence.shift();
+        if(sequence.length === 0) {
+          score++;
+          updateUI();
+          setHighScore('simonSays', score, false);
+          addStep();
+        }
+      } else {
+        alert(`Game Over! Simon score: ${score}`);
+        score=0; sequence=[]; updateUI(); addStep();
+      }
+    }
+    container.innerHTML = `<div class="color-panel">${colorIds.map((id,i)=>`<div id="${id}" class="color-btn" style="background:${colors[i]};"></div>`).join('')}</div><button id="simonResetBtn" style="padding:8px 20px;">🔄 New Game</button>`;
+    colorIds.forEach((id,idx)=>document.getElementById(id).addEventListener('click',()=>handleClick(idx)));
+    const startBtn = document.getElementById('simonResetBtn');
+    function restartSimon() { sequence=[]; score=0; updateUI(); addStep(); }
+    startBtn.onclick = restartSimon;
+    restartSimon();
+    return () => { container.innerHTML=''; };
+  }
+
+  // 4) MATH PUZZLE (time pressure)
+  function initMathPuzzle() {
+    let currentQ = {}, streak = 0, timeLeft = 10, timerInt;
+    const container = document.getElementById('gameUI_mathPuzzle');
+    const currSpan = document.getElementById('curr_mathPuzzle'), bestSpanId='best_mathPuzzle';
+    function generateQuestion() { let a=Math.floor(Math.random()*50)+1, b=Math.floor(Math.random()*50)+1, op = Math.random()>0.5?'+':'-'; if(op==='-' && a<b) [a,b]=[b,a]; currentQ={a,b,op, ans: op==='+'? a+b : a-b}; }
+    function updateUI() { currSpan.innerText = `${streak} (⏱️${timeLeft}s)`; updateBestUI('mathPuzzle', bestSpanId); setHighScore('mathPuzzle', streak, false); }
+    function renderQuestion() { generateQuestion(); document.getElementById('questionText').innerText = `${currentQ.a} ${currentQ.op} ${currentQ.b} = ?`; document.getElementById('mathAnswer').value = ''; timeLeft=10; updateUI(); }
+    function startTimer() { if(timerInt) clearInterval(timerInt); timerInt = setInterval(()=>{ timeLeft--; updateUI(); if(timeLeft<=0){ clearInterval(timerInt); alert(`Time out! Streak: ${streak}`); streak=0; updateUI(); renderQuestion(); startTimer(); } },1000); }
+    function checkAnswer() { let user = parseInt(document.getElementById('mathAnswer').value); if(user === currentQ.ans) { streak++; updateUI(); setHighScore('mathPuzzle', streak, false); renderQuestion(); } else { alert(`Wrong! Correct: ${currentQ.ans}. Streak reset.`); streak=0; updateUI(); renderQuestion(); } }
+    container.innerHTML = `<div style="text-align:center;"><h3 id="questionText">...</h3><div style="display:flex;gap:1rem;justify-content:center;margin-top:1rem;"><input id="mathAnswer" type="number" placeholder="Answer" style="padding:10px 20px;border-radius:60px;"><button id="mathSubmit">✔ Submit</button></div><button id="mathResetBtn">⟳ Reset Streak</button></div>`;
+    document.getElementById('mathSubmit').onclick = checkAnswer;
+    document.getElementById('mathResetBtn').onclick = () => { streak=0; updateUI(); renderQuestion(); startTimer(); };
+    renderQuestion(); startTimer();
+    return () => { clearInterval(timerInt); container.innerHTML=''; };
+  }
+
+  // 5) WORDLE CLONE (persist attempts)
+  function initWordleClone() {
+    const wordBank = ['APPLE','MIGHT','CLOUD','FLOOD','GRASS','HEART','LIGHT','MOUNT','PRIME','SNAKE','TRUST','WOMAN','YOUTH','ZEBRA','BRAIN'];
+    const secret = wordBank[Math.floor(Math.random()*wordBank.length)];
+    let attempts = 0, maxAttempts=6, gameOver=false;
+    const container = document.getElementById('gameUI_wordleClone');
+    const currSpan = document.getElementById('curr_wordleClone'), bestSpanId='best_wordleClone';
+    function updateUI() { currSpan.innerText = attempts; updateBestUI('wordleClone', bestSpanId); }
+    function renderGrid() {
+      let gridHtml = '<div class="wordle-grid" style="display:grid; gap:8px; max-width:350px; margin:auto;">';
+      for(let i=0;i<maxAttempts;i++) {
+        gridHtml += `<div class="wordle-row" style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px;" data-row="${i}">`;
+        for(let j=0;j<5;j++) gridHtml += `<div class="wordle-tile" id="tile_${i}_${j}" style="background:#2d3a4e; border-radius:12px; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.5rem;"></div>`;
+        gridHtml += `</div>`;
+      }
+      gridHtml += `</div><div style="margin-top:1rem;"><input type="text" id="wordleInput" maxlength="5" placeholder="Enter 5 letters" style="padding:8px;border-radius:40px;"><button id="wordleGuessBtn">Guess</button></div><p id="wordleMsg"></p>`;
+      container.innerHTML = gridHtml;
+    }
+    function submitGuess() {
+      if(gameOver) { alert('Game over! Reset to play new.'); return; }
+      let guess = document.getElementById('wordleInput').value.toUpperCase().slice(0,5);
+      if(guess.length !== 5) { document.getElementById('wordleMsg').innerText = '5 letters needed!'; return; }
+      let result = Array(5).fill('absent');
+      let secretArr = secret.split('');
+      for(let i=0;i<5;i++) if(guess[i] === secretArr[i]) result[i] = 'correct';
+      for(let i=0;i<5;i++) if(result[i] !== 'correct' && secretArr.includes(guess[i])) { let idx = secretArr.indexOf(guess[i]); if(idx!==-1) { result[i]='present'; secretArr[idx]=null; } }
+      for(let i=0;i<5;i++) {
+        let tile = document.getElementById(`tile_${attempts}_${i}`);
+        if(tile) { tile.innerText = guess[i]; tile.style.background = result[i]==='correct' ? '#3aa87e' : (result[i]==='present' ? '#c9b458' : '#4a5a6e'); }
+      }
+      attempts++;
+      updateUI();
+      if(guess === secret) { setHighScore('wordleClone', attempts, true); alert(`You won in ${attempts} guesses!`); gameOver=true; }
+      else if(attempts===maxAttempts) { alert(`Game Over! Word: ${secret}`); gameOver=true; }
+      document.getElementById('wordleInput').value = '';
+    }
+    function resetWordle() { location.reload(); }
     renderGrid();
-
-    // Close modal if visible
-    modal.style.display = "none";
-    gameMsg.innerHTML = "✨ New game! Cards shuffled. Click to start.";
+    document.getElementById('wordleGuessBtn').onclick = submitGuess;
+    document.querySelector(`[data-reset="wordleClone"]`).onclick = resetWordle;
+    updateUI();
+    return () => { container.innerHTML = ''; };
   }
 
-  // Restart action (triggered by button)
-  function restartGame() {
-    fullResetAndShuffle();
-  }
-
-  // Event listeners
-  restartBtn.addEventListener("click", () => {
-    restartGame();
-  });
-
-  modalRestart.addEventListener("click", () => {
-    modal.style.display = "none";
-    restartGame();
-  });
-
-  // Close modal when clicking outside content
-  window.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      modal.style.display = "none";
+  // 6) HANGMAN (classic)
+  function initHangman() {
+    const words = ['PYTHON','JAVASCRIPT','HTML','CSS','REACT','ANGULAR','VUE','NODE','FLASK','DJANGO'];
+    const secretWord = words[Math.floor(Math.random()*words.length)].toUpperCase();
+    let guessedLetters = [], wrongGuesses = 0, maxWrong = 6;
+    const container = document.getElementById('gameUI_hangman');
+    const currSpan = document.getElementById('curr_hangman'), bestSpanId='best_hangman';
+    function updateScore() { let score = (maxWrong - wrongGuesses) * 10; currSpan.innerText = score; updateBestUI('hangman', bestSpanId); setHighScore('hangman', score, false); }
+    function render() {
+      let displayWord = secretWord.split('').map(l => guessedLetters.includes(l) ? l : '_').join(' ');
+      let wrongLetters = guessedLetters.filter(l => !secretWord.includes(l));
+      let stages = ['⚡','🧢','🧥','👖','🧤','🧦','💀'];
+      let art = stages.slice(0, wrongGuesses+1).join(' ');
+      container.innerHTML = `<div class="hangman-drawing" style="background:#0f172a; padding:1rem; border-radius:1rem;">${art}</div><div style="font-size:2rem; letter-spacing:6px;">${displayWord}</div><div>Wrong: ${wrongLetters.join(', ')} (${wrongGuesses}/${maxWrong})</div><div><input id="hangLetter" maxlength="1" placeholder="Letter"><button id="hangGuessBtn">Guess</button></div><p id="hangMsg"></p>`;
+      if(displayWord.replace(/ /g,'') === secretWord) { alert(`You saved the hangman! Word: ${secretWord}`); updateScore(); }
+      if(wrongGuesses >= maxWrong) { alert(`Hanged! Word was ${secretWord}`); container.innerHTML += `<button onclick="location.reload()">Play again</button>`; }
     }
-  });
-
-  // Initialize game on page load
-  function init() {
-    fullResetAndShuffle();
+    function makeGuess() {
+      let letter = document.getElementById('hangLetter').value.toUpperCase();
+      if(!letter || guessedLetters.includes(letter)) return;
+      guessedLetters.push(letter);
+      if(!secretWord.includes(letter)) wrongGuesses++;
+      updateScore();
+      render();
+      document.getElementById('hangLetter').value = '';
+    }
+    render();
+    document.getElementById('hangGuessBtn').onclick = makeGuess;
+    document.querySelector(`[data-reset="hangman"]`).onclick = () => location.reload();
+    updateScore();
+    return () => { container.innerHTML=''; };
   }
 
-  init();
+  // 7) WHACK-A-MOLE (reaction)
+  function initWhackMole() {
+    let score = 0, activeIndex = -1, gameActive = true, timeLeft = 30, intervalId, timerId;
+    const container = document.getElementById('gameUI_whackMole');
+    const currSpan = document.getElementById('curr_whackMole'), bestSpanId='best_whackMole';
+    function updateUI() { currSpan.innerText = score; updateBestUI('whackMole', bestSpanId); setHighScore('whackMole', score, false); }
+    function renderGrid() {
+      let html = `<div class="mole-grid">`;
+      for(let i=0;i<9;i++) html += `<div class="mole-cell" data-index="${i}">🐭</div>`;
+      html += `</div><p>Time left: <span id="moleTimer">${timeLeft}</span> sec</p>`;
+      container.innerHTML = html;
+      document.querySelectorAll('.mole-cell').forEach(cell => {
+        cell.addEventListener('click', () => {
+          if(!gameActive) return;
+          let idx = parseInt(cell.dataset.index);
+          if(idx === activeIndex) { score++; updateUI(); cell.classList.add('active'); setTimeout(()=>cell.classList.remove('active'),100); activeIndex=-1; }
+        });
+      });
+    }
+    function showMole() { if(!gameActive) return; if(activeIndex !== -1) { let prev = document.querySelector(`.mole-cell[data-index="${activeIndex}"]`); if(prev) prev.classList.remove('active'); } let newIdx = Math.floor(Math.random()*9); activeIndex = newIdx; let cell = document.querySelector(`.mole-cell[data-index="${activeIndex}"]`); if(cell) cell.classList.add('active'); }
+    function startGame() {
+      gameActive=true; score=0; timeLeft=30; updateUI();
+      renderGrid();
+      if(intervalId) clearInterval(intervalId); if(timerId) clearInterval(timerId);
+      intervalId = setInterval(showMole, 800);
+      timerId = setInterval(()=>{ timeLeft--; let timerSpan = document.getElementById('moleTimer'); if(timerSpan) timerSpan.innerText=timeLeft; if(timeLeft<=0){ clearInterval(intervalId); clearInterval(timerId); gameActive=false; alert(`Time up! Score: ${score}`); setHighScore('whackMole', score, false); } },1000);
+    }
+    startGame();
+    document.querySelector(`[data-reset="whackMole"]`).onclick = () => { clearInterval(intervalId); clearInterval(timerId); startGame(); };
+    return () => { clearInterval(intervalId); clearInterval(timerId); container.innerHTML = ''; };
+  }
+
+  // 8) BRICK BREAKER (canvas arcade)
+  function initBrickBreaker() {
+    const canvas = document.createElement('canvas'); canvas.width=600; canvas.height=400; canvas.id='brickCanvas';
+    const ctx = canvas.getContext('2d');
+    let paddleX = 250, ballX=300, ballY=350, dx=3, dy=-3, score=0, bricks=[], gameRunning=true;
+    const ui = document.getElementById('gameUI_brickBreaker'); ui.innerHTML=''; ui.appendChild(canvas);
+    const currSpan = document.getElementById('curr_brickBreaker'), bestSpanId='best_brickBreaker';
+    for(let i=0;i<5;i++) for(let j=0;j<8;j++) bricks.push({x:j*70+10, y:i*20+40, status:1});
+    function draw() {
+      ctx.fillStyle='#0a0f1c'; ctx.fillRect(0,0,600,400);
+      ctx.fillStyle='#f97316'; ctx.fillRect(paddleX,370,80,12);
+      ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(ballX,ballY,6,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#3aa87e'; bricks.forEach(b=>{ if(b.status) ctx.fillRect(b.x,b.y,65,15); });
+      ctx.fillStyle='white'; ctx.font='bold 16px monospace'; ctx.fillText(`Score: ${score}`,20,30);
+    }
+    function update() {
+      if(!gameRunning) return;
+      ballX+=dx; ballY+=dy;
+      if(ballX<5||ballX>595) dx=-dx;
+      if(ballY<5) dy=-dy;
+      if(ballY+6>385 && ballX>paddleX-10 && ballX<paddleX+90) dy=-dy;
+      if(ballY>400) { gameRunning=false; alert(`Game Over! Score: ${score}`); setHighScore('brickBreaker', score, false); updateBestUI('brickBreaker', bestSpanId); return; }
+      bricks.forEach(b=>{ if(b.status && ballX>b.x && ballX<b.x+65 && ballY>b.y && ballY<b.y+15) { b.status=0; score+=10; dy=-dy; updateBestUI('brickBreaker', bestSpanId); setHighScore('brickBreaker', score, false); } });
+      draw();
+      requestAnimationFrame(update);
+    }
+    function movePaddle(e) { let rect=canvas.getBoundingClientRect(); let mouseX = e.clientX - rect.left; paddleX = Math.min(Math.max(mouseX-40,0),520); }
+    function resetBricks() { bricks=[]; for(let i=0;i<5;i++) for(let j=0;j<8;j++) bricks.push({x:j*70+10, y:i*20+40, status:1}); score=0; gameRunning=true; ballX=300; ballY=350; dx=3; dy=-3; updateBestUI('brickBreaker', bestSpanId); draw(); }
+    canvas.addEventListener('mousemove', movePaddle);
+    resetBricks();
+    update();
+    document.querySelector(`[data-reset="brickBreaker"]`).onclick = () => { resetBricks(); gameRunning=true; };
+    return () => { ui.innerHTML=''; canvas.removeEventListener('mousemove', movePaddle); };
+  }
+
+  // ======================= REGISTER & BUILD UI =======================
+  function registerGameModules() {
+    gameInstances = {
+      memoryMatch: { init: initMemoryMatch },
+      snakeGame: { init: initSnakeGame },
+      simonSays: { init: initSimonSays },
+      mathPuzzle: { init: initMathPuzzle },
+      wordleClone: { init: initWordleClone },
+      hangman: { init: initHangman },
+      whackMole: { init: initWhackMole },
+      brickBreaker: { init: initBrickBreaker }
+    };
+  }
+
+  function buildGameContainers() {
+    const wrapper = document.getElementById('gameViewsWrapper');
+    wrapper.innerHTML = '';
+    const gameSection = document.createElement('div');
+    gameSection.id = 'gamePlaySection';
+    gameSection.className = 'section';
+    wrapper.appendChild(gameSection);
+    GAMES.forEach(game => {
+      const gameDiv = document.createElement('div');
+      gameDiv.id = `game_${game.id}`;
+      gameDiv.style.display = 'none';
+      gameDiv.className = 'game-container';
+      gameDiv.innerHTML = `
+        <div class="game-header">
+          <h2>${game.icon} ${game.name}</h2>
+          <div class="score-board"><div>🎯 Current: <span id="curr_${game.id}">0</span></div><div>🏆 Best: <span id="best_${game.id}">—</span></div></div>
+          <div><button class="reset-btn" data-reset="${game.id}">⟳ New Game</button><button class="back-btn" data-back="home">🏠 Menu</button></div>
+        </div>
+        <div id="gameUI_${game.id}"></div>
+      `;
+      gameSection.appendChild(gameDiv);
+    });
+    document.querySelectorAll('[data-back="home"]').forEach(btn=>btn.addEventListener('click',showHome));
+  }
+
+  function buildHomeMenu() {
+    const grid = document.getElementById('gameMenuGrid');
+    grid.innerHTML = GAMES.map(g => `<div class="game-card" data-gameid="${g.id}"><div class="game-icon">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p></div>`).join('');
+    document.querySelectorAll('.game-card').forEach(card => {
+      card.addEventListener('click', () => showGame(card.dataset.gameid));
+    });
+  }
+
+  function initApp() {
+    buildGameContainers();
+    registerGameModules();
+    buildHomeMenu();
+    document.querySelector('[data-nav="home"]').onclick = showHome;
+    document.querySelector('[data-nav="leaderboard"]').onclick = showLeaderboard;
+    document.getElementById('resetAllScoresBtn').onclick = resetAllScores;
+    updateLeaderboardUI();
+    showHome();
+  }
+  initApp();
 </script>
 </body>
 </html>
